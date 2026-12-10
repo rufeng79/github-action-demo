@@ -1,4 +1,5 @@
 name: PR Source Guard
+run-name: ${{ github.actor }} is testing PR merge 🚀
 on:
   pull_request:
     # 打开、重开、更新提交、修改 PR 信息都触发
