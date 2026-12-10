@@ -1,0 +1,24 @@
+name: PR Source Guard
+on:
+  pull_request:
+    # 打开、重开、更新提交、修改 PR 信息都触发
+    types: [opened, reopened, synchronize, edited]
+    branches:
+      - preview   # 只针对合入 preview 的 PR
+
+jobs:
+  check-source:
+    runs-on: ubuntu-latest
+    name: Check source branch is master
+    steps:
+      - name: Validate source branch
+        run: |
+          SOURCE="${{ github.head_ref }}"
+          TARGET="${{ github.event.pull_request.base.ref }}"
+          echo "PR 来源分支: $SOURCE"
+          echo "PR 目标分支: $TARGET"
+          if [[ "$SOURCE" != "master" ]]; then
+            echo "❌ 禁止：只允许 master → preview 的 PR"
+            exit 1
+          fi
+          echo "✅ 来源分支校验通过"
